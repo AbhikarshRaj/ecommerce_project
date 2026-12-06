@@ -424,6 +424,16 @@ def delete_product(pid):
 
     return redirect(url_for("admin.dashboard"))
 
+@admin.get("/feedback")
+@login_required
+def feedback():
+    messages = get_db().execute(
+        "SELECT name, email, subject, message, created_at "
+        "FROM contact_messages ORDER BY id DESC"
+    ).fetchall()
+    return render_template("admin_feedback.html", messages=messages)
+
+
 @admin.get("/activity")
 @login_required
 def activity_logs():

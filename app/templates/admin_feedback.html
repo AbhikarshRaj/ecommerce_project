@@ -1,0 +1,41 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Feedback{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <h1>Customer Feedback</h1>
+  <a class="button secondary" href="{{ url_for('admin.dashboard') }}">Back to catalog</a>
+</div>
+
+<section class="panel inventory">
+  {% if messages %}
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Received (UTC)</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Subject</th>
+            <th scope="col">Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for feedback in messages %}
+            <tr>
+              <td>{{ feedback.created_at }}</td>
+              <td>{{ feedback.name }}</td>
+              <td>{{ feedback.email }}</td>
+              <td>{{ feedback.subject or '—' }}</td>
+              <td class="feedback-message">{{ feedback.message }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">No feedback has been submitted yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
