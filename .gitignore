@@ -12,6 +12,7 @@ venv/
 *.log
 
 # Editor and operating system files
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .DS_Store
 Thumbs.db

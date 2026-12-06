@@ -1,0 +1,13 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.py[cod]": true,
+    ".venv": true,
+    "venv": true,
+    "archive": true,
+    "instance/session.key": true
+  },
+  "search.exclude": {
+    "archive": true
+  }
+}
