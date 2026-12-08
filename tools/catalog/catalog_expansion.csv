@@ -1,0 +1,23 @@
+id,name,category,subcategory,price_paise,stock,image_path,brand,colour,gender,size,material
+ACC001,Canvas Tote Bag,Accessories,Bags,49900,24,images/products/canvas-tote.png,,Beige,Unisex,One Size,Cotton Canvas
+ACC002,Slim Leather Card Holder,Accessories,Wallets and Card Holders,59900,18,images/products/card-holder.png,,Black,Unisex,One Size,Leather
+ACC003,Compact Travel Umbrella,Accessories,Umbrellas,64900,20,images/products/travel-umbrella.png,,Navy Blue,Unisex,One Size,Polyester
+CLTH001,Men's Solid Cotton Crew Neck T-Shirt,Clothing,T-Shirts,49900,30,images/products/CLTH001.png,Max,Navy Blue,Men,S-XXL,Cotton
+CLTH009,Women's A-Line Printed Dress,Clothing,Dresses,159900,10,images/products/CLTH009.png,Aurelia,Yellow,Women,XS-XXL,Rayon
+CLTH017,Women's Cardigan,Clothing,Winterwear,189900,8,images/products/CLTH017.png,Monte Carlo,Cream,Women,S-XL,Acrylic
+ELEC001,Airdopes 141 Wireless Earbuds,Electronics,Audio,99900,35,images/products/ELEC001.png,boAt,Black,Unisex,One Size,Plastic
+ELEC008,Universal Laptop Stand,Electronics,Accessories,79900,25,images/products/ELEC008.png,Portronics,Silver,Unisex,One Size,Aluminium
+ELEC014,10W Fast Charger,Electronics,Chargers,49900,40,images/products/ELEC014.png,Portronics,White,Unisex,One Size,Plastic
+ELEC021,Adjustable LED Desk Lamp,Electronics,Lighting,119900,16,images/products/desk-lamp.png,,White,Unisex,One Size,Plastic
+FOOT005,Men's Formal Shoes,Footwear,Formal Shoes,249900,10,images/products/FOOT005.png,Bata,Brown,Men,UK 6–11,Leather
+FOOT008,Women's Printed Flip-Flops,Footwear,Flip-Flops,34900,30,images/products/FOOT008.png,Flite,Pink,Women,UK 4–9,EVA
+FOOT017,Men's Clogs,Footwear,Clogs,69900,18,images/products/FOOT017.png,Sparx,Olive,Men,UK 6–11,EVA
+FOOT021,Mesh Running Shoes,Footwear,Running Shoes,189900,14,images/products/running-shoes.png,,Grey,Unisex,UK 6–11,Mesh
+HOME004,Insulated Water Bottle 1L,Home and Kitchen,Bottles,49900,28,images/products/HOME004.png,Milton,Blue,Unisex,1 L,Stainless Steel
+HOME014,Decorative Cushion Cover Set,Home and Kitchen,Home Decor,59900,21,images/products/HOME014.png,Home Centre,Mustard,Unisex,Set of 2,Cotton
+HOME019,Silicone Spatula Set,Home and Kitchen,Kitchen Tools,39900,26,images/products/HOME019.png,Prestige,Red,Unisex,Set of 3,Silicone
+HOME021,Matte Ceramic Mug,Home and Kitchen,Drinkware,37900,22,images/products/ceramic-mug.png,,Cream,Unisex,350 ml,Ceramic
+BOOK005,Geometry Box,Stationery,School Supplies,12000,32,images/products/BOOK005.png,Camlin,Blue,Unisex,One Size,Plastic and Metal
+BOOK010,Ball Pen Blue 10 Pack,Stationery,Writing Tools,10000,45,images/products/BOOK010.png,Cello,Blue,Unisex,10 Pieces,Plastic
+BOOK017,Desk Organiser,Stationery,Office Supplies,24900,19,images/products/BOOK017.png,Solo,Black,Unisex,One Size,Plastic
+BOOK021,A5 Hardcover Ruled Notebook,Stationery,Notebooks,24900,28,images/products/notebook.png,,Sage Green,Unisex,A5,Paper
