@@ -8,6 +8,7 @@
 }
 
 .checkout-heading h1 {
+    font-family: var(--display-font);
     font-size: clamp(27px, 4vw, 38px);
     letter-spacing: -1px;
     margin: 8px 0;
@@ -29,7 +30,8 @@
 .checkout-summary {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 15px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
     padding: 25px;
 }
 

@@ -26,13 +26,8 @@
             src="{{ url_for('static', filename='js/wishlist.js') }}"></script>
 </head>
 
-<body>
+<body class="storefront">
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <div class="announcement">
-        Your everyday essentials, in one place · Free campus pickup available
-    </div>
-
 
 <header class="site-header">
     <div class="container header-content">
@@ -46,6 +41,33 @@
             Market<span>Lane</span>
         </a>
 
+
+        <!-- Category Navigation: Only ONE row -->
+    <nav class="category-nav" aria-label="Product categories">
+
+        <div class="category-list">
+
+            <button
+                class="category-button active"
+                data-category="all"
+                aria-pressed="true">
+                All products
+            </button>
+
+            {% for category in categories %}
+
+            <button
+                class="category-button{% if category.name|lower not in ['clothing', 'electronics', 'footwear'] %} category-button-extra{% endif %}"
+                data-category="{{ category.id }}"
+                aria-pressed="false">
+                {{ category.name }}
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+    </nav>
 
         <!-- Search Bar -->
         <form class="search" role="search" id="search-form">
@@ -105,34 +127,11 @@
     </div>
 
 
-    <!-- Category Navigation: Only ONE row -->
-    <nav class="category-nav" aria-label="Product categories">
-
-        <div class="container category-list">
-
-            <button
-                class="category-button active"
-                data-category="all"
-                aria-pressed="true">
-                All products
-            </button>
-
-            {% for category in categories %}
-
-            <button
-                class="category-button"
-                data-category="{{ category.id }}"
-                aria-pressed="false">
-                {{ category.name }}
-            </button>
-
-            {% endfor %}
-
-        </div>
-
-    </nav>
-
 </header>
+
+    <div class="announcement">
+        Your everyday essentials, in one place · Free campus pickup available
+    </div>
 
 
     <main id="main">
@@ -150,7 +149,7 @@
                      aria-label="1 of 4: Electronics">
 
                     <img class="banner-image"
-                         src="{{ url_for('static', filename='images/banners/banner-electronics.jpg') }}"
+                         src="{{ url_for('static', filename='images/banners/banner-electronics-mono.png') }}"
                          alt="Modern electronic workspace setup with laptop, mechanical keyboard, and headphones"
                          fetchpriority="high">
 
@@ -174,8 +173,8 @@
                      aria-label="2 of 4: Clothing">
 
                     <img class="banner-image"
-                         src="{{ url_for('static', filename='images/banners/banner-fashion.jpg') }}"
-                         alt="Minimalist casual apparel and contemporary wardrobe essentials">
+                         src="{{ url_for('static', filename='images/banners/banner-fashion-mono.png') }}"
+                         alt="Model wearing a charcoal overshirt over a white cotton tee">
 
                     <div class="hero-copy">
                         <span class="eyebrow">YOUR EVERYDAY EDIT</span>
@@ -197,8 +196,8 @@
                      aria-label="3 of 4: Footwear">
 
                     <img class="banner-image"
-                         src="{{ url_for('static', filename='images/banners/banner-footwear.jpg') }}"
-                         alt="Athletic and casual sneakers engineered for comfort and movement">
+                         src="{{ url_for('static', filename='images/banners/banner-footwear-mono.png') }}"
+                         alt="Two mesh running shoes displayed on concrete plinths">
 
                     <div class="hero-copy">
                         <span class="eyebrow">MAKE YOUR NEXT MOVE</span>
@@ -220,8 +219,8 @@
                      aria-label="4 of 4: Stationery">
 
                     <img class="banner-image"
-                         src="{{ url_for('static', filename='images/banners/banner-stationery.jpg') }}"
-                         alt="Hardcover notebook, writing pens, and organized study desk stationery">
+                         src="{{ url_for('static', filename='images/banners/banner-stationery-mono.png') }}"
+                         alt="Open hardcover notebook and a black pen on a dark desk">
 
                     <div class="hero-copy">
                         <span class="eyebrow">DESIGNED FOR FOCUS</span>
@@ -275,97 +274,14 @@
                 </div>
             </section>
 
-            <!-- CATEGORY CARDS SECTION -->
-            <section class="category-cards-section"
-                     id="categories"
-                     aria-labelledby="categories-heading">
-
-                <div class="section-header">
-                    <div>
-                        <span class="eyebrow section-eyebrow">
-                            CURATED COLLECTIONS
-                        </span>
-                        <h2 id="categories-heading">Shop by Category</h2>
-                    </div>
-
-                    <p class="section-desc">
-                        Explore our top product lines designed for everyday convenience
-                    </p>
-                </div>
-
-                <div class="category-grid">
-                    {% for cat in categories %}
-                    <a href="{{ url_for('catalog') }}?category={{ cat.id }}#products"
-                       class="category-card"
-                       data-category-card="{{ cat.id }}"
-                       aria-label="Browse {{ cat.name }} products">
-
-                        <div class="category-card-icon">
-                            {% if 'electronic' in cat.name.lower() %}
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="2"
-                                 stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="3" width="20" height="14"
-                                      rx="2" ry="2"></rect>
-                                <line x1="8" y1="21" x2="16" y2="21"></line>
-                                <line x1="12" y1="17" x2="12" y2="21"></line>
-                            </svg>
-
-                            {% elif 'cloth' in cat.name.lower() or 'fashion' in cat.name.lower() %}
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="2"
-                                 stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
-                            </svg>
-
-                            {% elif 'foot' in cat.name.lower() or 'shoe' in cat.name.lower() %}
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="2"
-                                 stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 18v-4a4 4 0 0 1 4-4h2l3 3h3a4 4 0 0 1 4 4v1H4z"></path>
-                                <path d="M4 18h16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path>
-                            </svg>
-
-                            {% elif 'access' in cat.name.lower() %}
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="2"
-                                 stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                                <line x1="3" y1="6" x2="21" y2="6"></line>
-                                <path d="M16 10a4 4 0 0 1-8 0"></path>
-                            </svg>
-
-                            {% else %}
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="2"
-                                 stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                            </svg>
-                            {% endif %}
-                        </div>
-
-                        <div class="category-card-info">
-                            <h3 class="category-card-title">{{ cat.name }}</h3>
-                            <span class="category-card-link">
-                                View collection <span aria-hidden="true">→</span>
-                            </span>
-                        </div>
-                    </a>
-                    {% endfor %}
-                </div>
-            </section>
-
             <!-- PRODUCTS SECTION -->
             <section class="products-section" id="products"
                      aria-labelledby="products-heading">
 
+                <div class="catalog-heading">
                 <div class="section-heading">
                     <div>
-                        <span class="eyebrow section-eyebrow">
-                            THE EVERYDAY COLLECTION
-                        </span>
-                        <h2 id="products-heading">Find your next favourite</h2>
+                        <h2 id="products-heading">Shop the catalog</h2>
                     </div>
 
                     <p id="result-count" role="status" aria-live="polite">
@@ -403,6 +319,27 @@
 
     </div>
 </div>
+
+                </div>
+
+                <div class="catalog-layout">
+                    <aside class="catalog-sidebar" aria-label="Browse and filter products">
+                        <nav id="categories" class="catalog-categories" aria-labelledby="categories-heading">
+                            <h3 id="categories-heading">Shop by category</h3>
+                            <ul class="catalog-category-list">
+                                {% for cat in categories %}
+                                <li>
+                                    <a href="{{ url_for('catalog') }}?category={{ cat.id }}#products"
+                                       class="category-card"
+                                       data-category-card="{{ cat.id }}"
+                                       aria-label="Browse {{ cat.name }} products">
+                                        {{ cat.name }}
+                                        <span aria-hidden="true">›</span>
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </nav>
 
                 <!-- FILTER PANEL -->
                 <section class="catalog-filter-panel"
@@ -541,8 +478,10 @@
                         </button>
                     </div>
                 </section>
+                    </aside>
 
                 <!-- PRODUCT GRID -->
+                <div class="catalog-results">
                 <div class="product-grid" aria-live="polite">
                     {% include '_product_cards.html' %}
                 </div>
@@ -556,6 +495,8 @@
                             type="button">
                         Clear filters
                     </button>
+                </div>
+                </div>
                 </div>
             </section>
                         <!-- ABOUT US SECTION -->

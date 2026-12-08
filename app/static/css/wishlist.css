@@ -177,6 +177,7 @@
 }
 
 .wishlist-title-row h1 {
+    font-family: var(--display-font);
     margin: 0 0 8px;
 }
 
